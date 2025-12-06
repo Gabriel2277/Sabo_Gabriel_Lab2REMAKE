@@ -1,13 +1,18 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Sabo_Gabriel_Lab2REMAKE.Data;
 using System.Globalization;
+using Microsoft.AspNetCore.Identity;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorPages();
 builder.Services.AddDbContext<Sabo_Gabriel_Lab2REMAKEContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("Sabo_Gabriel_Lab2REMAKEContext") ?? throw new InvalidOperationException("Connection string 'Sabo_Gabriel_Lab2REMAKEContext' not found.")));
+
+builder.Services.AddDbContext<LibraryIdentityContext>(options =>
+options.UseSqlServer(builder.Configuration.GetConnectionString("Sabo_Gabriel_Lab2REMAKEContext") ?? throw new InvalidOperationException("Connection string 'Sabo_Gabriel_Lab2REMAKEContext' not found.")));
+builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = true).AddEntityFrameworkStores<LibraryIdentityContext>();
 
 var app = builder.Build();
 

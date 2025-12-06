@@ -18,5 +18,7 @@ namespace Sabo_Gabriel_Lab2REMAKE.Data
         public DbSet<Sabo_Gabriel_Lab2REMAKE.Models.Publisher> Publisher { get; set; } = default!;
         public DbSet<Author> Author { get; set; } = default!;
         public DbSet<Sabo_Gabriel_Lab2REMAKE.Models.Category> Category { get; set; } = default!;
+        public DbSet<Sabo_Gabriel_Lab2REMAKE.Models.Member> Member { get; set; } = default!;
+        public DbSet<Sabo_Gabriel_Lab2REMAKE.Models.Borrowing> Borrowing { get; set; } = default!;
     }
 }

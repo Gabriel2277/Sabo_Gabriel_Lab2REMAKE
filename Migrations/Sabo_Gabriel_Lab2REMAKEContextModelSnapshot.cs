@@ -99,6 +99,32 @@ namespace Sabo_Gabriel_Lab2REMAKE.Migrations
                     b.ToTable("BookCategory");
                 });
 
+            modelBuilder.Entity("Sabo_Gabriel_Lab2REMAKE.Models.Borrowing", b =>
+                {
+                    b.Property<int>("ID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
+
+                    b.Property<int?>("BookID")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("MemberID")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("ReturnDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("ID");
+
+                    b.HasIndex("BookID");
+
+                    b.HasIndex("MemberID");
+
+                    b.ToTable("Borrowing");
+                });
+
             modelBuilder.Entity("Sabo_Gabriel_Lab2REMAKE.Models.Category", b =>
                 {
                     b.Property<int>("ID")
@@ -114,6 +140,35 @@ namespace Sabo_Gabriel_Lab2REMAKE.Migrations
                     b.HasKey("ID");
 
                     b.ToTable("Category");
+                });
+
+            modelBuilder.Entity("Sabo_Gabriel_Lab2REMAKE.Models.Member", b =>
+                {
+                    b.Property<int>("ID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
+
+                    b.Property<string>("Adress")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("FirstName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("LastName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Phone")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("ID");
+
+                    b.ToTable("Member");
                 });
 
             modelBuilder.Entity("Sabo_Gabriel_Lab2REMAKE.Models.Publisher", b =>
@@ -167,6 +222,21 @@ namespace Sabo_Gabriel_Lab2REMAKE.Migrations
                     b.Navigation("Category");
                 });
 
+            modelBuilder.Entity("Sabo_Gabriel_Lab2REMAKE.Models.Borrowing", b =>
+                {
+                    b.HasOne("Sabo_Gabriel_Lab2REMAKE.Models.Book", "Book")
+                        .WithMany("Borrowings")
+                        .HasForeignKey("BookID");
+
+                    b.HasOne("Sabo_Gabriel_Lab2REMAKE.Models.Member", "Member")
+                        .WithMany("Borrowings")
+                        .HasForeignKey("MemberID");
+
+                    b.Navigation("Book");
+
+                    b.Navigation("Member");
+                });
+
             modelBuilder.Entity("Sabo_Gabriel_Lab2REMAKE.Models.Author", b =>
                 {
                     b.Navigation("Books");
@@ -175,11 +245,18 @@ namespace Sabo_Gabriel_Lab2REMAKE.Migrations
             modelBuilder.Entity("Sabo_Gabriel_Lab2REMAKE.Models.Book", b =>
                 {
                     b.Navigation("BookCategories");
+
+                    b.Navigation("Borrowings");
                 });
 
             modelBuilder.Entity("Sabo_Gabriel_Lab2REMAKE.Models.Category", b =>
                 {
                     b.Navigation("BookCategories");
+                });
+
+            modelBuilder.Entity("Sabo_Gabriel_Lab2REMAKE.Models.Member", b =>
+                {
+                    b.Navigation("Borrowings");
                 });
 
             modelBuilder.Entity("Sabo_Gabriel_Lab2REMAKE.Models.Publisher", b =>
